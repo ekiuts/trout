@@ -10,17 +10,6 @@ import (
 	"time"
 )
 
-// Test for an optional flag
-func flag() string {
-	var passed string
-	if len(os.Args) < 3 {
-		passed = "--short"
-	} else {
-		passed = os.Args[1]
-	}
-	return passed
-}
-
 // Read the JSON files and Unmarshal the data into the appropriate Go structure
 func serialize() {
 	for index, element := range jsons {

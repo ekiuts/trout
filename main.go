@@ -1,32 +1,40 @@
 package main
 
 import (
+	"flag"
 	"fmt"
 	"os"
 )
 
 // Launch the program and execute according to the supplied flag
 func main() {
-	orders := flag()
-	logo()
-	switch orders {
-	case "-h", "--help":
-		help()
-	case "-r", "--run":
-		credits()
-		serialize()
-		trout = compiler()
-		proceed(trout)
-		changedir()
-		prepare()
-		release = os.Args[2]
-		packagist()
-		journal("Branch " + branch + release + " for Production release " + release + " created.")
-	case "-v", "--version":
-	case "--short":
-		alert("Insufficient number of arguments - ")
-	default:
-		alert("Unknown argument(s) - ")
+
+	helpme := flag.Bool("help", false, "Display help information")
+	weekly := flag.Bool("release", false, "Display help information")
+	version := flag.Bool("version", false, "Display help information")
+	flag.Parse()
+
+	if flag.NFlag() > 0 {
+		switch {
+		case *helpme:
+			help()
+		case *weekly:
+			logo()
+			credits()
+			serialize()
+			trout = compiler()
+			proceed(trout)
+			changedir()
+			prepare()
+			release = os.Args[2]
+			packagist()
+			journal("Branch " + branch + release + " for Production release " + release + " created.")
+		case *version:
+		default:
+			inform("Arguments not recognized - ")
+		}
+	} else {
+		alert("No arguments found - ")
 	}
 }
 
@@ -49,17 +57,15 @@ func alert(message string) {
 // Print help information for using the program
 func help() {
 	Yellow.Println("\nUsage:")
-	fmt.Println("  [program] [flag] [release name or number]")
-	Yellow.Println("\nOperational Flags:")
-	Green.Printf("%s", "  -h, --help")
+	fmt.Println("  [program] [optional flag] [release name or number]")
+	Yellow.Println("\n Flags:")
+	Green.Printf("%s", "  -help")
 	fmt.Println("		Help Information")
-	Green.Printf("%s", "  -r, --run")
-	fmt.Println("		Run Program")
-	Green.Printf("%s", "  -v, --version")
-	fmt.Println("		Display Program Version")
+	Green.Printf("%s", "  -version")
+	fmt.Println("	Display Program Version")
 	Yellow.Println("\nExample:")
-	fmt.Println("  Adding your path to file if necessary, run:")
-	Green.Printf("%s", "    trout -r 88")
+	fmt.Println("  From the folder containing your compiled executable, run:")
+	Green.Printf("%s", "    trout 88")
 	Yellow.Println("\nHelp:")
 	fmt.Println("  For more information go to:")
 	Green.Println("    https://github.com/farghul/trout.git")

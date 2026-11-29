@@ -52,6 +52,12 @@ type PullRequest struct {
 	CloseSourceBranch bool `json:"close_source_branch"`
 }
 
+type ExecOptions struct {
+	Stream bool
+	Env    []string
+	Dir    string
+}
+
 type Color string
 
 const (

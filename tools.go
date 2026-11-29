@@ -8,12 +8,6 @@ import (
 	"os/exec"
 )
 
-type ExecOptions struct {
-	Stream bool
-	Env    []string
-	Dir    string
-}
-
 // Execute a command with the given arguments and options, returning the output or an error
 func execute(task string, args []string, opts ExecOptions) ([]byte, error) {
 	cmd := exec.Command(task, args...)
