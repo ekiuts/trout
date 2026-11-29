@@ -68,7 +68,7 @@ func help() {
 	Green.Printf("%s", "    trout 88")
 	Yellow.Println("\nHelp:")
 	fmt.Println("  For more information go to:")
-	Green.Println("    https://github.com/farghul/trout.git")
+	Green.Println("    https://github.com/ekiuts/trout.git")
 }
 
 // Print a colourized logo, indicating the program is running

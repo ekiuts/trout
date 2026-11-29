@@ -10,8 +10,8 @@ type Bitbucket struct {
 
 // Jira builds a list of jira tokens and api addresses
 type Jira struct {
-	Testing string `json:"testing"`
 	Basic   string `json:"basic"`
+	Testing string `json:"testing"`
 	Token   string `json:"token"`
 	URL     string `json:"url"`
 }

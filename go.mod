@@ -1,3 +1,3 @@
-module github.com/farghul/trout
+module github.com/ekiuts/trout
 
 go 1.27

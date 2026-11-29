@@ -12,9 +12,9 @@
     }
   },
   "reviewers": [
-    { "uuid": "{reviewer-1}" },
-    { "uuid": "{reviewer-2}" },
-    { "uuid": "{reviewer-3}" }
+    { "uuid": "{Reviewer 1 Universally Unique Identifier (UUID)}" },
+    { "uuid": "{Reviewer 2 Universally Unique Identifier (UUID)}" },
+    { "uuid": "{Reviewer 3 Universally Unique Identifier (UUID)}" }
   ],
   "close_source_branch": true
 }
